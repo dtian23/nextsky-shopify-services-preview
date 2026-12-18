@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextSky Shopify Services — Final Redesign Package (All 14 Services)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-color: #1d1d1f;
+      --text-color: #444444;
+      --heading-color: #1d1d1f;
+      --body-bg: #ffffff;
+      --surface-soft: #f0f0f0;
+      --surface-blue: #e8f2fd;
+      --surface-green: #e7f5f1;
+      --green-accent: #14854E;
+      --green-dark: #00784f;
+      --border-color: #dde3f0;
+      --border-light: #e6e6e6;
+      --brand-blue: #2b4cd9;
+      --brand-blue-deep: #1b3ac2;
+      --dark-navy: #101744;
+      --footer-bg: #2f387d;
+      --btn-radius: 30px;
+      --card-radius: 16px;
+      --container-max: 1280px;
+      --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--body-bg);
+      color: var(--text-color);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .ns-grid > * { min-width: 0; max-width: 100%; }
+
+    /* Review Switcher */
+    .wf-bar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: #0c1230;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .wf-bar-label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #c4c8ec;
+    }
+    .wf-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #14854E;
+      box-shadow: 0 0 0 3px rgba(20, 133, 78, 0.3);
+      flex-shrink: 0;
+    }
+    .wf-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .wf-tab {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      border-radius: var(--btn-radius);
+      padding: 0.36rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: all 0.16s ease;
+    }
+    .wf-tab:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    .wf-tab.is-active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .ns-announce {
+      background: var(--dark-navy);
+      color: #ffffff;
+      text-align: center;
+      padding: 0.48rem 1rem;
+      font-size: 14px;
+    }
+    .ns-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+      min-width: 0;
+    }
+    .ns-header-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .ns-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--dark-navy);
+    }
+    .ns-nav a:hover, .ns-nav a.is-current { color: var(--brand-blue); font-weight: 600; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: var(--btn-radius);
+      padding: 0.85rem 1.9rem;
+      font-size: 16px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      line-height: 1.2;
+    }
+    .btn-primary {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+    .btn-primary:hover { background: var(--brand-blue-deep); border-color: var(--brand-blue-deep); }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--brand-blue);
+      border-color: var(--brand-blue);
+    }
+    .btn-secondary:hover { background: var(--brand-blue); color: #ffffff; }
+    .btn-secondary-dark {
+      background: transparent;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.72);
+    }
+    .btn-secondary-dark:hover { background: #ffffff; color: var(--primary-color); border-color: #ffffff; }
+    .btn-sm { padding: 0.62rem 1.35rem; font-size: 14px; }
+
+    .view-panel { display: none; }
+    .view-panel.is-active { display: block; }
+
+    .ns-dark-hero {
+      background:
+        radial-gradient(65% 95% at 82% 15%, rgba(43, 76, 217, 0.55) 0%, rgba(16, 23, 68, 0) 70%),
+        radial-gradient(50% 80% at 15% 90%, rgba(50, 157, 219, 0.24) 0%, rgba(16, 23, 68, 0) 68%),
+        linear-gradient(135deg, #090e26 0%, #101744 55%, #17276b 100%);
+      color: #ffffff;
+      padding: 64px 0 72px;
+    }
+    .ns-breadcrumb {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 18px;
+    }
+    .ns-breadcrumb a:hover { color: #ffffff; text-decoration: underline; }
+    .ns-hero-center { text-align: center; max-width: 860px; margin: 0 auto; }
+    .ns-hero-center h1 {
+      font-size: clamp(34px, 4.4vw, 56px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      color: #ffffff;
+    }
+    .ns-hero-center p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+    .ns-hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .ns-hero-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      border-radius: var(--btn-radius);
+      padding: 0.58rem 1.2rem;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+    .ns-hero-pill:hover { background: rgba(255, 255, 255, 0.2); border-color: #ffffff; }
+    .ns-hero-pill.is-active {
+      background: #ffffff;
+      color: var(--dark-navy);
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+
+    .ns-bonus-wrap { padding: 36px 0 0; }
+    .ns-bonus-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--surface-green);
+      border: 1px dashed var(--green-dark);
+      border-radius: var(--card-radius);
+      padding: 15px 22px;
+      text-align: center;
+      color: var(--green-dark);
+    }
+    .ns-bonus-box strong { display: block; font-size: 17px; font-weight: 600; margin-bottom: 2px; }
+    .ns-bonus-box span { font-size: 15px; }
+
+    .bls-sec { padding: 84px 0; }
+    .bls-sec--soft { background: var(--surface-soft); }
+    .bls-header { text-align: center; max-width: 700px; margin: 0 auto 48px; }
+    .bls-sub {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brand-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .bls-header h2 {
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--heading-color);
+      margin: 0 0 12px;
+    }
+    .bls-header p { margin: 0; font-size: 16px; color: var(--text-color); }
+
+    .ns-grid-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .ns-tab-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ns-tab-btn {
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-color);
+      border-radius: var(--btn-radius);
+      padding: 0.5rem 1.05rem;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.16s ease;
+    }
+    .ns-tab-btn:hover { border-color: var(--brand-blue); color: var(--brand-blue); }
+    .ns-tab-btn.is-active {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .ns-count { font-size: 14px; color: #666666; }
+
+    /* Cards with Real Generated Images */
+    .ns-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+    }
+    .ns-svc-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .ns-svc-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px -12px rgba(16, 23, 68, 0.12);
+      border-color: var(--border-color);
+    }
+    .ns-svc-card.is-hidden { display: none; }
+
+    .ns-card-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-light);
+      background: #f5f7fb;
+    }
+    .ns-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .ns-svc-card:hover .ns-card-media img {
+      transform: scale(1.03);
+    }
+    .ns-card-overlay-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .ns-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--brand-blue);
+      border: 1px solid rgba(221, 227, 240, 0.9);
+      backdrop-filter: blur(6px);
+    }
+    .ns-sla-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 30px;
+      background: rgba(16, 23, 68, 0.84);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+    }
+
+    .ns-card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .ns-card-body h3 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--heading-color);
+      margin: 0;
+    }
+    .ns-card-desc {
+      font-size: 15px;
+      color: var(--text-color);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ns-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      display: grid;
+      gap: 8px;
+      font-size: 15px;
+      color: var(--text-color);
+    }
+    .ns-checklist li { display: flex; align-items: flex-start; gap: 10px; }
+    .ns-check-svg { flex-shrink: 0; margin-top: 5px; }
+
+    .ns-card-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ns-price-label { font-size: 12px; color: #666666; display: block; }
+    .ns-price { font-size: 20px; font-weight: 600; color: var(--heading-color); }
+
+    .ns-process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px;
+    }
+    .ns-step-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--brand-blue);
+      margin-bottom: 18px;
+    }
+    .ns-process-item h4 { font-size: 19px; font-weight: 600; color: var(--heading-color); margin: 0 0 8px; }
+    .ns-process-item p { font-size: 15px; margin: 0; color: var(--text-color); }
+
+    .ns-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+    }
+    .ns-box-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--card-radius);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ns-box-card--dark {
+      background: var(--dark-navy);
+      border-color: var(--dark-navy);
+      color: #ffffff;
+    }
+    .ns-box-card h3 { font-size: 25px; font-weight: 600; margin: 0; color: inherit; }
+    .ns-box-card p { margin: 0; font-size: 16px; color: inherit; opacity: 0.9; }
+
+    /* Contact / Scope Check with Real Editorial Photo */
+    .ns-contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+      background: var(--surface-soft);
+      border-radius: var(--card-radius);
+      padding: 40px;
+    }
+    .ns-contact-visual {
+      background: #ffffff;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+    .ns-contact-visual img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .ns-contact-caption {
+      padding: 20px 24px;
+    }
+    .ns-contact-caption h3 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--heading-color);
+      margin: 0 0 6px;
+    }
+    .ns-contact-caption p { margin: 0; font-size: 15px; color: var(--text-color); }
+    .ns-form-grid { display: grid; gap: 14px; }
+    .ns-input {
+      width: 100%;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--primary-color);
+    }
+    .ns-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .ns-faq-split {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .ns-faq-split h2 { font-size: clamp(28px, 3vw, 38px); font-weight: 600; line-height: 1.2; color: var(--heading-color); margin: 0 0 14px; }
+    .ns-faq-list { display: grid; gap: 12px; }
+    details.ns-faq-item {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      border: 1px solid var(--border-light);
+    }
+    details.ns-faq-item summary { font-weight: 600; font-size: 17px; color: var(--primary-color); cursor: pointer; }
+    details.ns-faq-item p { margin: 10px 0 0; font-size: 15px; color: var(--text-color); }
+
+    /* Detail Page Hero */
+    .ns-product-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .ns-detail-visual-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--card-radius);
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+    .ns-detail-img-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #ffffff;
+    }
+    .ns-detail-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ns-ba-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .ns-ba-panel {
+      background: #ffffff;
+      color: var(--primary-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .ns-ba-panel.is-after {
+      background: var(--surface-green);
+      border: 1px solid rgba(20, 133, 78, 0.35);
+    }
+    .ns-ba-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #b91c1c;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .ns-ba-panel.is-after .ns-ba-kicker { color: var(--green-dark); }
+    .ns-ba-panel ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: var(--text-color);
+      display: grid;
+      gap: 4px;
+    }
+
+    .ns-service-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .ns-detail-h1 {
+      font-size: clamp(28px, 3.2vw, 42px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      color: #ffffff;
+    }
+    .ns-detail-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+    .ns-detail-price { font-size: 32px; font-weight: 600; color: #ffffff; }
+    .ns-detail-price-note { font-size: 14px; color: rgba(255, 255, 255, 0.78); }
+    .ns-detail-short { font-size: 16px; color: rgba(255, 255, 255, 0.88); margin: 0 0 20px; }
+
+    .ns-tier-group { display: grid; gap: 10px; margin-bottom: 20px; }
+    .ns-tier-btn {
+      text-align: left;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+    .ns-tier-btn:hover { background: rgba(255, 255, 255, 0.15); }
+    .ns-tier-btn.is-selected {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--primary-color);
+    }
+    .ns-tier-title { font-size: 15px; font-weight: 600; display: block; }
+    .ns-tier-sub { font-size: 13px; opacity: 0.78; }
+    .ns-tier-val { font-size: 16px; font-weight: 600; white-space: nowrap; }
+
+    .ns-hero-action-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .ns-hero-action-row .btn { flex: 1; min-width: 190px; }
+    .ns-guarantees {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .ns-info-cards-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .ns-white-card {
+      background: #ffffff;
+      border-radius: var(--card-radius);
+      padding: 36px;
+      border: 1px solid var(--border-light);
+    }
+    .ns-white-card h2 { font-size: 24px; font-weight: 600; color: var(--heading-color); margin: 0 0 18px; }
+
+    .ns-footer {
+      background: var(--footer-bg);
+      color: #c4c8ec;
+      padding: 56px 0 32px;
+      font-size: 15px;
+    }
+    .ns-footer-bottom {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid #3f4887;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .ns-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ns-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ns-product-hero-grid, .ns-contact-grid, .ns-faq-split { grid-template-columns: minmax(0, 1fr); }
+      .ns-nav { display: none; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .bls-sec { padding: 56px 0; }
+      .ns-dark-hero { padding: 44px 0 52px; }
+      .ns-cards-grid, .ns-process-grid, .ns-two-col, .ns-info-cards-2col, .ns-guarantees, .ns-input-row, .ns-ba-mini {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ns-white-card, .ns-box-card, .ns-contact-grid { padding: 22px; }
+      .wf-bar { padding: 0.55rem 1rem; }
+      .wf-tab { font-size: 12px; padding: 0.34rem 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wf-bar">
+    <div class="wf-bar-label">
+      <span class="wf-dot"></span>
+      <span>NextSky Shopify Services · Final Production Preview (14 Services + Custom Assets)</span>
+    </div>
+    <div class="wf-tabs" role="tablist">
+      <button class="wf-tab is-active" data-view-target="collection">1. Collection Page (/collections/shopify-services)</button>
+      <button class="wf-tab" data-view-target="sidekick-bug-fix">2. Sample Detail: Sidekick Fix</button>
+      <button class="wf-tab" data-view-target="store-setup">3. Sample Detail: Store Setup</button>
+      <button class="wf-tab" data-view-target="shopify-migration">4. Sample Detail: Migration (Quote)</button>
+    </div>
+  </div>
+
+  <div class="ns-announce">
+    Discover Purity: Our newest Shopify theme · Built by <strong>NextSky</strong>
+  </div>
+  <header class="ns-header">
+    <div class="container ns-header-inner">
+      <a href="#collection" data-view-jump="collection" aria-label="NextSky Home" style="display:inline-flex;align-items:center;">
+        <svg width="130" height="30" viewbox="0 0 130 30" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M71.471 18.2293H56.7422V22.5786H71.471V18.2293Z" fill="#2B4CD9"></path> <path d="M75.2856 25.6504H56.7441V29.9996H75.2856V25.6504Z" fill="#2B4CD9"></path> <path d="M61.0694 13.1266H56.7441V29.9999H61.0694V13.1266Z" fill="#2B4CD9"></path> <path d="M75.2881 10.4263H56.7422V14.7755H75.2881V10.4263Z" fill="#2B4CD9"></path> <path d="M50.7577 29.997L39.0234 16.8V10.4263L50.7577 23.6233V29.997Z" fill="#2B4CD9"></path> <path d="M39.0249 10.4247H34.6934V30H39.0249V10.4247Z" fill="#2B4CD9"></path> <path d="M55.0913 10.4247H50.7598V30H55.0913V10.4247Z" fill="#2B4CD9"></path> <path d="M83.3835 10.4247L88.7907 16.0132L85.5844 19.3276L76.9727 10.4247H83.3835Z" fill="#2B4CD9"></path> <path d="M102.319 30H95.9076L90.6797 24.5969L93.8851 21.2762L102.319 30Z" fill="#2B4CD9"></path> <path d="M123.255 10.4263H103.828V14.7755H111.376V29.997H115.707V14.7755H123.255V10.4263Z" fill="#2B4CD9"></path> <path d="M102.483 4.42793C102.026 4.10228 101.364 3.87884 100.492 3.75039L97.8726 3.36142C97.2167 3.26553 96.8816 3.01587 96.8816 2.61423V2.29039C96.8816 2.04705 97.0023 1.85528 97.2509 1.70874C97.5464 1.55315 97.878 1.47807 98.2113 1.49164H100.013C100.373 1.49164 100.668 1.59386 100.884 1.80462C101.109 2.01358 101.23 2.3121 101.215 2.61875H103.162C103.172 2.13661 103.034 1.6626 102.767 1.26187C102.493 0.856617 102.109 0.540012 101.661 0.348239C101.141 0.122092 100.579 0.0108281 100.013 0.0225877H98.2113C97.6221 0.0135419 97.0347 0.102191 96.4744 0.284918C95.9726 0.465835 95.5906 0.712788 95.3176 1.04477C95.0491 1.35685 94.9041 1.75668 94.9104 2.16827V2.8458C94.9104 3.37589 95.1329 3.81009 95.5717 4.15474C96.0104 4.49939 96.6654 4.73006 97.5239 4.85127L100.164 5.22125C100.851 5.31714 101.194 5.5659 101.194 5.95577V6.37098C101.194 6.61974 101.061 6.81785 100.8 6.96529C100.482 7.12541 100.13 7.2023 99.7762 7.18873H98.1861C97.7356 7.18873 97.3843 7.07384 97.1365 6.82689C96.8888 6.57994 96.7545 6.26514 96.7545 5.84361H94.8086C94.8086 6.73101 95.1005 7.42121 95.6924 7.9133C96.2843 8.4054 97.1041 8.66049 98.1536 8.66049H99.8014C100.4 8.67134 100.996 8.57908 101.564 8.38911C102.019 8.24348 102.427 7.97843 102.746 7.62293C103.02 7.31085 103.17 6.9083 103.166 6.49219V5.69435C103.169 5.17421 102.942 4.75177 102.483 4.42793Z" fill="#2579E7"></path> <path d="M120.816 0.119827L117.922 3.75355L115.034 0.119827H112.592L116.803 5.28412V8.56686H119.048V5.28412L123.258 0.119827H120.816Z" fill="#2579E7"></path> <path d="M105.759 0.143196H103.895V8.53686H105.759V0.143196Z" fill="#2579E7"></path> <path d="M105.907 4.3388L105.895 4.35328H105.92L109.896 8.54965H112.253L108.264 4.3388L112.253 0.128853H109.896L105.92 4.32614H105.895L105.907 4.3388Z" fill="#2579E7"></path> <path d="M102.801 10.4247C102.801 10.4247 88.8911 24.795 83.6118 30H76.6406C81.4938 25.6824 95.8298 10.4247 95.8298 10.4247H102.801Z" fill="#2579E7"></path> <path d="M127.054 0.0208206C125.428 0.0208206 124.109 1.34514 124.109 2.97792C124.109 4.6107 125.428 5.93501 127.054 5.93501C128.681 5.93501 129.999 4.6107 129.999 2.97792C129.996 1.34604 128.68 0.024439 127.054 0.0208206ZM127.054 5.52614C125.653 5.52976 124.514 4.39179 124.51 2.98425C124.507 1.57671 125.64 0.433312 127.042 0.429694C128.444 0.426076 129.582 1.56405 129.586 2.97158C129.586 2.97339 129.586 2.97611 129.586 2.97792C129.584 4.38184 128.453 5.52071 127.054 5.52614Z" fill="#2579E7"></path> <path d="M127.863 3.57249C127.837 3.47751 127.799 3.38614 127.749 3.30111C127.701 3.23146 127.64 3.17266 127.568 3.12834V3.122C127.688 3.08582 127.794 3.01436 127.874 2.91757C127.949 2.8262 127.989 2.71042 127.988 2.59192V2.34316C127.994 2.17852 127.929 2.02022 127.808 1.90895C127.671 1.79407 127.496 1.73527 127.318 1.74251H126.057V4.20841H126.469V3.27217H127.1C127.18 3.27217 127.257 3.30202 127.316 3.35539C127.386 3.42142 127.437 3.50555 127.463 3.59782L127.643 4.21113H128.063L127.863 3.57249ZM127.221 2.91395H126.457V2.09982H127.303C127.375 2.09711 127.445 2.12244 127.5 2.16947C127.547 2.22013 127.572 2.28617 127.57 2.35491V2.59734C127.574 2.68509 127.539 2.76922 127.475 2.82801C127.404 2.88862 127.313 2.91938 127.221 2.91395Z" fill="#2579E7"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M14.9387 14.9999L22.4081 22.4998L14.9387 29.9998H0L7.46937 22.4998L14.9387 14.9999L22.4081 7.49996L29.8775 14.9999L22.4081 22.4998L14.9387 14.9999Z" fill="#1B3AC2"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M14.9387 14.9999L22.4081 7.49993L14.9387 0H0L7.46937 7.49993L14.9387 14.9999Z" fill="#2579E7"></path> <path d="M22.4087 7.49691L14.9395 14.9967L22.4087 22.4965L29.8779 14.9967L22.4087 7.49691Z" fill="#2B4CD9"></path> </svg>
+      </a>
+      <nav class="ns-nav">
+        <a href="#themes">Shopify Themes</a>
+        <a href="#services" class="is-current" data-view-jump="collection">Shopify Services</a>
+        <a href="#partner">Partner</a>
+        <a href="#support">Support Center</a>
+      </nav>
+      <a href="#scope-form" class="btn btn-primary btn-sm">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: COLLECTION PAGE ==================== -->
+  <main id="view-collection" class="view-panel is-active">
+    <section class="ns-dark-hero">
+      <div class="container">
+        <div class="ns-hero-center">
+          <div class="ns-breadcrumb" style="justify-content:center;">
+            <span>Home</span> <span>/</span> <strong>Shopify Services</strong>
+          </div>
+          <h1>Shopify Services</h1>
+          <p>
+            From <strong>$15–$69 Sidekick AI fixes &amp; code cleanups</strong> to complete store launch setups, Core Web Vitals optimization, and custom integrations — engineered directly by the creators of <strong>Glozin, Umino, Purity &amp; Agile</strong>.
+          </p>
+          <p style="font-size:15px; opacity:0.82;">
+            Every change runs safely on an unpublished duplicate backup theme first. Zero monthly app bloat.
+          </p>
+
+          <div class="ns-hero-pills">
+            <button class="ns-hero-pill is-active" data-filter="all">All Services (14)</button>
+            <button class="ns-hero-pill" data-filter="fix">Sidekick &amp; Quick Fixes ($15–$69)</button>
+            <button class="ns-hero-pill" data-filter="setup">Setup, Speed &amp; Security ($35–$269)</button>
+            <button class="ns-hero-pill" data-filter="module">Modules &amp; Features ($29–$99)</button>
+            <button class="ns-hero-pill" data-filter="custom">Migrations, APIs &amp; Dev (From $99+)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ns-bonus-wrap">
+      <div class="container">
+        <div class="ns-bonus-box">
+          <strong>🌟 Bonus for Sidekick &amp; NextSky Theme Users 🌟</strong>
+          <span>Start with our $15 Quick Audit — 100% of the audit fee credits directly toward your fix pack within 7 days.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="bls-sec" style="padding-top: 48px;">
+      <div class="container">
+        <div class="ns-grid-toolbar">
+          <div class="ns-tab-row">
+            <button class="ns-tab-btn is-active" data-filter="all">All Services (14)</button>
+            <button class="ns-tab-btn" data-filter="fix">Sidekick &amp; Fixes</button>
+            <button class="ns-tab-btn" data-filter="setup">Setup &amp; Speed</button>
+            <button class="ns-tab-btn" data-filter="module">Modules &amp; Features</button>
+            <button class="ns-tab-btn" data-filter="custom">Migrations &amp; Custom</button>
+          </div>
+          <div class="ns-count" id="filter-count">Showing 14 services</div>
+        </div>
+
+        <div class="ns-cards-grid ns-grid" id="services-grid">
+          <!-- Cards populated cleanly from SERVICES data array -->
+        </div>
+      </div>
+    </section>
+
+    <section class="bls-sec bls-sec--soft">
+      <div class="container">
+        <div class="bls-header">
+          <span class="bls-sub">Safe Store Workflow</span>
+          <h2>How We Work Safely on Your Store</h2>
+          <p>Simple, structured delivery that never puts your live checkout or ad campaigns at risk.</p>
+        </div>
+        <div class="ns-process-grid ns-grid">
+          <div class="ns-process-item">
+            <div class="ns-step-badge">01</div>
+            <h4>Pick Scope or Quote</h4>
+            <p>Choose a transparent fixed package ($15–$269) or send requirements for migrations and custom builds.</p>
+          </div>
+          <div class="ns-process-item">
+            <div class="ns-step-badge">02</div>
+            <h4>Collaborator Access</h4>
+            <p>We request limited Shopify Collaborator access using your 4-digit code — no password sharing needed.</p>
+          </div>
+          <div class="ns-process-item">
+            <div class="ns-step-badge">03</div>
+            <h4>Duplicate Theme Build</h4>
+            <p>Every Liquid, CSS, and JS edit is implemented and QA-tested on an unpublished duplicate backup first.</p>
+          </div>
+          <div class="ns-process-item">
+            <div class="ns-step-badge">04</div>
+            <h4>Preview &amp; Publish</h4>
+            <p>Review our preview link across desktop and mobile. Changes publish live only after you confirm.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scope-form" class="bls-sec">
+      <div class="container">
+        <div class="ns-two-col ns-grid" style="margin-bottom: 56px;">
+          <div class="ns-box-card" style="background: var(--surface-soft);">
+            <span class="ns-tag" style="align-self:flex-start; background:#ffffff; border-color:var(--border-color);">Self-Checkout Packages</span>
+            <h3>Quick Fixes, Audit &amp; Store Setup ($15–$269)</h3>
+            <p>Fast turnaround for Sidekick AI bug fixes, messy code cleanups, speed optimization, and built-in storefront features.</p>
+            <button class="btn btn-primary btn-sm" style="align-self:flex-start;" data-view-jump="sidekick-bug-fix">Inspect Fix Page →</button>
+          </div>
+          <div class="ns-box-card ns-box-card--dark">
+            <span class="ns-tag" style="align-self:flex-start; background:rgba(255,255,255,0.14); color:#ffffff; border-color:rgba(255,255,255,0.22);">Scoped Proposal</span>
+            <h3>Migrations, APIs &amp; Custom Apps (From $99+)</h3>
+            <p>Clear milestone scoping before payment — engineered directly by the team behind Glozin, Umino, Purity &amp; Agile.</p>
+            <button class="btn btn-secondary-dark btn-sm" style="align-self:flex-start;" data-view-jump="shopify-migration">Inspect Quote Page →</button>
+          </div>
+        </div>
+
+        <div class="ns-contact-grid ns-grid">
+          <div class="ns-contact-visual">
+            <img src="./assets/15-scope-consultation.jpg" alt="NextSky Shopify Engineering Consultation" />
+            <div class="ns-contact-caption">
+              <h3>Need a Free 15-Minute Scope Check?</h3>
+              <p>Works across Glozin, Umino, Purity, Agile and all third-party OS 2.0 / Canvas themes.</p>
+            </div>
+          </div>
+          <form class="ns-form-grid" onsubmit="return false;">
+            <div class="ns-input-row">
+              <input class="ns-input" type="text" placeholder="Your Name" />
+              <input class="ns-input" type="email" placeholder="Store Email" />
+            </div>
+            <input class="ns-input" type="url" placeholder="Shopify Store URL (e.g. yourbrand.myshopify.com)" />
+            <textarea class="ns-input" rows="4" placeholder="Describe the Sidekick issue, broken section, speed bottleneck, or custom build you need..."></textarea>
+            <button type="submit" class="btn btn-primary" style="justify-self:start;">Request Scope Check</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="bls-sec bls-sec--soft">
+      <div class="container">
+        <div class="ns-faq-split ns-grid">
+          <div>
+            <h2>Shopify Services FAQ</h2>
+            <p style="margin:0 0 22px;">Clear answers on collaborator access, duplicate-theme safety, and turnaround time.</p>
+            <a href="https://support.nextsky.co/" class="btn btn-primary btn-sm">Visit Support Center</a>
+          </div>
+          <div class="ns-faq-list">
+            <details class="ns-faq-item" open>
+              <summary>Do you work on themes not built by NextSky?</summary>
+              <p>Yes. While we are the theme authors of Glozin, Umino, Purity, and Agile, our engineers fix, optimize, and customize OS 2.0 and Shopify Canvas themes from any vendor.</p>
+            </details>
+            <details class="ns-faq-item">
+              <summary>How do you ensure my live store stays safe?</summary>
+              <p>All changes are built and QA-checked on a duplicate unpublished theme copy first. You preview everything before it publishes live.</p>
+            </details>
+            <details class="ns-faq-item">
+              <summary>Why is Quick Audit only $15 and Bug Fixing $29–$69?</summary>
+              <p>Sidekick and AI edits often create small responsive or Cart Drawer glitches. Low-friction fixed pricing gets you unstuck in 24–48h, and the $15 audit fee credits 100% toward your fix.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: DETAIL PAGE TEMPLATE ==================== -->
+  <main id="view-detail" class="view-panel">
+    <section class="ns-dark-hero">
+      <div class="container">
+        <div class="ns-breadcrumb">
+          <a href="#collection" data-view-jump="collection">Home</a>
+          <span>/</span>
+          <a href="#collection" data-view-jump="collection">Shopify Services</a>
+          <span>/</span>
+          <span id="d-cat-crumb"></span>
+          <span>/</span>
+          <strong id="d-title-crumb" style="color:#ffffff;"></strong>
+        </div>
+
+        <div class="ns-product-hero-grid ns-grid">
+          <div class="ns-detail-visual-card">
+            <div class="ns-detail-img-frame">
+              <img id="d-hero-img" src="./assets/02-sidekick-bug-fix.jpg" alt="Service Illustration" />
+            </div>
+            <div class="ns-ba-mini">
+              <div class="ns-ba-panel">
+                <span class="ns-ba-kicker" id="d-before-label">Before</span>
+                <ul id="d-before-list"></ul>
+              </div>
+              <div class="ns-ba-panel is-after">
+                <span class="ns-ba-kicker" id="d-after-label">After</span>
+                <ul id="d-after-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="ns-service-badge" id="d-eyebrow"></span>
+            <h1 class="ns-detail-h1" id="d-title"></h1>
+            <div class="ns-detail-price-row">
+              <span class="ns-detail-price" id="d-price"></span>
+              <span class="ns-detail-price-note" id="d-price-note"></span>
+            </div>
+            <p class="ns-detail-short" id="d-lead"></p>
+
+            <div class="ns-tier-group" id="d-tier-list"></div>
+
+            <div class="ns-hero-action-row">
+              <button type="button" class="btn btn-primary" id="d-cta-btn"></button>
+              <a href="#detail-contact" class="btn btn-secondary-dark">Ask Before Ordering</a>
+            </div>
+
+            <div class="ns-guarantees ns-grid">
+              <div>✓ <strong id="d-spec-sla"></strong> turnaround</div>
+              <div>✓ Tested on <strong>Duplicate Theme</strong></div>
+              <div>✓ <strong id="d-spec-rev"></strong> included</div>
+              <div>✓ <strong>14-day</strong> fix warranty</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bls-sec bls-sec--soft">
+      <div class="container">
+        <div class="ns-info-cards-2col ns-grid">
+          <div class="ns-white-card">
+            <h2>When You Need This Service</h2>
+            <ul class="ns-checklist" id="d-who-list" style="margin-bottom:24px;"></ul>
+            <h3 style="font-size:18px; font-weight:600; color:var(--heading-color); margin:0 0 12px;">Not Included (Out of Scope)</h3>
+            <ul id="d-out-list" style="margin:0; padding-left:18px; color:#555555; font-size:15px; display:grid; gap:6px;"></ul>
+          </div>
+          <div class="ns-white-card">
+            <h2>Included Deliverables (Key Features)</h2>
+            <ul class="ns-checklist" id="d-in-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bls-sec">
+      <div class="container">
+        <div class="bls-header">
+          <span class="bls-sub">Simple Onboarding</span>
+          <h2>What We Need From You to Start</h2>
+          <p>Send three quick details after checkout — we work safely on a duplicate theme copy.</p>
+        </div>
+        <div class="ns-cards-grid ns-grid">
+          <div class="ns-box-card" style="background: var(--surface-soft);">
+            <span class="ns-tag" style="align-self:flex-start; background:#ffffff; border-color:var(--border-color);">Step 01</span>
+            <h3 style="font-size:20px;">Store URL &amp; Theme Name</h3>
+            <p style="font-size:15px;">Let us know your `.myshopify.com` link and theme (Glozin, Umino, Purity, Agile, Horizon, Dawn...).</p>
+          </div>
+          <div class="ns-box-card" style="background: var(--surface-soft);">
+            <span class="ns-tag" style="align-self:flex-start; background:#ffffff; border-color:var(--border-color);">Step 02</span>
+            <h3 style="font-size:20px;">4-Digit Collaborator Code</h3>
+            <p style="font-size:15px;">Found in Shopify Admin → Settings → Users and permissions. Keeps your owner account secure.</p>
+          </div>
+          <div class="ns-box-card" style="background: var(--surface-soft);">
+            <span class="ns-tag" style="align-self:flex-start; background:#ffffff; border-color:var(--border-color);">Step 03</span>
+            <h3 style="font-size:20px;">Issue Notes or Sample URL</h3>
+            <p style="font-size:15px;">Quick bullet notes, screenshot, or reference link showing what needs to be fixed or matched.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bls-sec bls-sec--soft">
+      <div class="container">
+        <div class="bls-header">
+          <span class="bls-sub">Complete Your Store</span>
+          <h2>Related Shopify Services</h2>
+          <p>Handled by the same NextSky engineering team with safe duplicate-theme workflows.</p>
+        </div>
+        <div class="ns-cards-grid ns-grid" id="d-related-cards"></div>
+        <div style="text-align:center; margin-top:34px;">
+          <button class="btn btn-primary" data-view-jump="collection">View All Shopify Services</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="detail-contact" class="bls-sec">
+      <div class="container">
+        <div class="ns-faq-split ns-grid">
+          <div>
+            <h2>Service Questions &amp; Scope Help</h2>
+            <p style="margin:0 0 22px;">Need quick clarification before ordering? Visit our Help Center or submit your store URL.</p>
+            <a href="https://support.nextsky.co/" class="btn btn-secondary btn-sm">Visit Support Center</a>
+          </div>
+          <div class="ns-faq-list">
+            <details class="ns-faq-item" open>
+              <summary>Will you edit my live published theme?</summary>
+              <p>No. We duplicate your active theme first, build and QA on the backup copy, and publish only after your sign-off.</p>
+            </details>
+            <details class="ns-faq-item">
+              <summary>Does this work if I'm not using a NextSky theme?</summary>
+              <p>Yes. Our engineers support Glozin, Umino, Purity, Agile as well as Dawn, Horizon, and all Shopify OS 2.0 / Canvas themes.</p>
+            </details>
+            <details class="ns-faq-item">
+              <summary>What if the issue turns out larger than the selected tier?</summary>
+              <p>We stop and give you a clear breakdown before charging anything extra, or credit your $15 audit fee toward the right pack.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ns-footer">
+    <div class="container">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px;">
+        <div style="max-width:420px;">
+          <strong style="color:#ffffff; font-size:18px; display:block; margin-bottom:10px;">Nextsky eCom LLC</strong>
+          <p style="margin:0;">NextSky creates premium Shopify themes designed for performance, flexibility, and modern ecommerce stores — backed by theme-author engineering services.</p>
+        </div>
+        <div>
+          <strong style="color:#ffffff; display:block; margin-bottom:8px;">Contact</strong>
+          <div>support-themes@nextsky.co · +1 213-797-0123</div>
+        </div>
+      </div>
+      <div class="ns-footer-bottom">
+        <span>© 2026 NextSky. All rights reserved.</span>
+        <span>Final Production Preview · NextSky v3.0.0 System</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const CHECK_SVG = '<svg class="ns-check-svg" width="15" height="11" viewBox="0 0 15 11" fill="none"><path d="M13.5742 0.234375C13.7435 0.078125 13.9388 0 14.1602 0C14.3945 0 14.5898 0.078125 14.7461 0.234375C14.9154 0.403646 15 0.605469 15 0.839844C15 1.0612 14.9154 1.25 14.7461 1.40625L5.58594 10.5859C5.42969 10.7422 5.23438 10.8203 5 10.8203C4.76562 10.8203 4.57031 10.7422 4.41406 10.5859L0.253906 6.40625C0.0846354 6.25 0 6.0612 0 5.83984C0 5.60547 0.0846354 5.40365 0.253906 5.23438C0.410156 5.07812 0.598958 5 0.820312 5C1.05469 5 1.25651 5.07812 1.42578 5.23438L5 8.80859L13.5742 0.234375Z" fill="#14854E"/></svg>';
+
+      const SERVICES = [
+        {
+          id: "sidekick-quick-audit",
+          cat: "fix",
+          catName: "Sidekick & Quick Fixes",
+          tag: "Sidekick Audit",
+          sla: "24H REPORT",
+          img: "./assets/01-sidekick-quick-audit.jpg",
+          title: "Sidekick / AI Build Quick Audit",
+          excerpt: "Pinpoint mobile layout breaks, Cart Drawer desyncs, and bloated AI styles before launching ads.",
+          bullets: ["Checklist across mobile, cart & console", "100% fee credited toward your fix"],
+          priceLabel: "Fixed fee",
+          price: "$15 USD",
+          ctaText: "View Scope",
+          before: ["Unsure which AI edits broke mobile or cart", "Hidden console JS errors or CSS conflicts", "Risky to run paid traffic or update theme"],
+          after: ["Full health checklist across key templates", "Root-cause breakdown with priority levels", "100% of $15 credited toward any fix pack"],
+          who: ["You used Shopify Sidekick or ChatGPT to generate or edit sections and want a pre-launch sanity check.", "Something feels slow or off on mobile Safari/Chrome before running ads.", "You want an exact quote before paying for a full clean-up."],
+          deliverables: ["24-hour audit on an unpublished theme duplicate", "Mobile responsive & horizontal overflow check", "Cart Drawer & Ajax quantity badge sync test", "Console error & conflicting inline CSS report", "Clear fix quote with $15 credit applied"],
+          outOfScope: ["Applying live code fixes during the audit step itself", "Third-party app server/dashboard audits"],
+          rev: "Walkthrough Q&A",
+          ctaVerb: "Order Audit",
+          tiers: [
+            { name: "Quick Audit Report", sub: "Full checklist + $15 credit valid for 7 days", val: "$15 USD", note: "24h Report", active: true },
+            { name: "Audit + 1 Bug Fix Bundle", sub: "Full checklist + fix 1 priority issue immediately", val: "$39 USD", note: "Save $5", active: false }
+          ]
+        },
+        {
+          id: "sidekick-bug-fix",
+          cat: "fix",
+          catName: "Sidekick & Quick Fixes",
+          tag: "Bug Fixing",
+          sla: "24–48H",
+          img: "./assets/02-sidekick-bug-fix.jpg",
+          title: "Sidekick & Theme Bug Fixing",
+          excerpt: "Fix broken mobile sections, Cart Drawer sync issues, variant pricing bugs, or Liquid errors cleanly.",
+          bullets: ["Single Fix ($29) or 3-Fix Bundle ($49)", "Tested on duplicate theme first"],
+          priceLabel: "Starting at",
+          price: "$29 USD",
+          ctaText: "View Scope",
+          before: ["Sidekick added a block but broke mobile scroll", "Add to Cart button skips Cart Drawer update", "Conflicting inline CSS overrides buttons/headers"],
+          after: ["Zero overflow on mobile & desktop screens", "Cart count & drawer sync cleanly in real time", "Scoped CSS verified on duplicate theme"],
+          who: ["You prompted Sidekick or an AI tool and broke layout, variant switching, or cart behavior.", "Fixing one area via prompts broke styling somewhere else.", "You want a Shopify engineer to solve it cleanly in 24–48h."],
+          deliverables: ["Root-cause fix on a duplicate backup copy", "Clean Liquid, CSS & JS resolution per selected tier", "Cart Drawer & variant state QA across browsers", "Changelog of modified sections/blocks"],
+          outOfScope: ["Unlimited store-wide redesign under Single Fix", "External SaaS app server code"],
+          rev: "2 rounds",
+          ctaVerb: "Order Service",
+          tiers: [
+            { name: "Quick Audit Only", sub: "Full error checklist · 100% credited to fix", val: "$15 USD", note: "24h Report", active: false },
+            { name: "Single Bug Fix (1 Issue)", sub: "Fix 1 layout, Cart Drawer, or Liquid/JS bug", val: "$29 USD", note: "One-time fixed fee", active: true },
+            { name: "3-Fix Bundle + Light Clean", sub: "Up to 3 issues on 1 page + clean inline CSS", val: "$49 USD", note: "Best value", active: false },
+            { name: "Full AI Code Clean-up", sub: "Consolidate prompt debris & theme hygiene", val: "$69 USD", note: "24–48h delivery", active: false }
+          ]
+        },
+        {
+          id: "ai-code-cleanup",
+          cat: "fix",
+          catName: "Sidekick & Quick Fixes",
+          tag: "Code Clean-up",
+          sla: "24–48H",
+          img: "./assets/03-ai-code-cleanup.jpg",
+          title: "AI Code Clean-up & Theme Hygiene",
+          excerpt: "Remove conflicting inline styles and leftover AI snippets without changing your visual design.",
+          bullets: ["Consolidates messy CSS overrides", "Keeps live store design 100% intact"],
+          priceLabel: "Fixed pack",
+          price: "$39 – $69",
+          ctaText: "View Scope",
+          before: ["Multiple AI prompts left duplicate <style> blocks", "Unused CSS/JS snippets bloat page load", "Theme Editor settings behave unpredictably"],
+          after: ["Scoped, maintainable CSS & clean JS files", "Lighter storefront markup with same UI", "Easier future edits & theme updates"],
+          who: ["Your store looks right after dozens of AI prompts, but the underlying code is messy.", "You noticed duplicated CSS rules or slow script execution from old test snippets."],
+          deliverables: ["Audit and removal of dead/duplicate AI snippets", "Consolidation of inline styles into scoped files", "Mobile & desktop regression QA", "Clean file summary for your dev records"],
+          outOfScope: ["Building brand-new visual pages or custom apps", "Modifying third-party app script bundles"],
+          rev: "2 rounds",
+          ctaVerb: "Order Clean-up",
+          tiers: [
+            { name: "Single Template Clean-up", sub: "Clean Homepage or Product template AI edits", val: "$39 USD", note: "24–48h delivery", active: true },
+            { name: "Store-Wide Hygiene Pack", sub: "Clean up to 4 templates + theme.liquid", val: "$69 USD", note: "Full theme hygiene", active: false }
+          ]
+        },
+        {
+          id: "safe-theme-update",
+          cat: "fix",
+          catName: "Sidekick & Quick Fixes",
+          tag: "Safe Update",
+          sla: "2 DAYS",
+          img: "./assets/04-safe-theme-update.jpg",
+          title: "Safe Theme Update (Keep AI Edits)",
+          excerpt: "Upgrade your NextSky or OS 2.0 theme to the newest release while carrying over 1–3 custom edits safely.",
+          bullets: ["Preserves sections & custom tweaks", "Full desktop & mobile QA"],
+          priceLabel: "Starting at",
+          price: "$49 USD",
+          ctaText: "View Scope",
+          before: ["Stuck on an old theme version due to AI edits", "Afraid clicking Update will wipe custom sections", "Missing new Shopify & theme performance updates"],
+          after: ["Updated smoothly on latest theme version", "1–3 AI/custom edits safely merged across", "Verified preview copy before going live"],
+          who: ["You run Glozin, Umino, Purity, Agile or any OS 2.0 theme and customized code via Sidekick or a freelancer.", "You need new theme features/bug fixes without losing custom work."],
+          deliverables: ["Install latest theme version onto duplicate slot", "Migrate JSON templates, settings & 1–3 custom edits", "Check app embeds and Cart/Checkout flow", "Side-by-side preview verification"],
+          outOfScope: ["Rewriting 10+ heavy custom app integrations (quoted separately)", "Third-party app re-subscription"],
+          rev: "2 rounds",
+          ctaVerb: "Order Update",
+          tiers: [
+            { name: "Standard Safe Update", sub: "Theme upgrade + migrate 1–3 small AI/CSS edits", val: "$49 USD", note: "2 days", active: true },
+            { name: "Extended Merge Update", sub: "Theme upgrade + migrate up to 6 custom blocks", val: "$79 USD", note: "2–3 days", active: false }
+          ]
+        },
+        {
+          id: "store-setup",
+          cat: "setup",
+          catName: "Setup, Speed & Security",
+          tag: "Store Launch",
+          sla: "2–3 DAYS",
+          img: "./assets/05-store-setup.jpg",
+          title: "Shopify Store Setup Services",
+          excerpt: "Launch faster with complete theme configuration, navigation setup, payment/shipping check, and brand styling.",
+          bullets: ["Starter ($49) or Brand-Matched ($199)", "Ideal for NextSky & OS 2.0 themes"],
+          priceLabel: "Starting at",
+          price: "$49 USD",
+          ctaText: "View Scope",
+          before: ["Raw theme with dummy images & empty menus", "Unchecked shipping, tax & checkout settings", "Generic typography mismatched to brand"],
+          after: ["Brand logo, palette & fonts configured cleanly", "Header mega menu, collections & policies ready", "Desktop & mobile launch checklist passed"],
+          who: ["You purchased a theme (Glozin, Umino, Purity, Agile, etc.) and want a fast professional setup.", "You want to launch cleanly without paying monthly fees for page builders."],
+          deliverables: ["Theme installation & homepage/collection setup", "Navigation menu, footer & policy pages wiring", "Shipping, tax & payment basic check", "Basic on-page SEO & mobile QA"],
+          outOfScope: ["Manual upload of 100+ individual SKUs", "Product photography or full brand copywriting"],
+          rev: "2 rounds",
+          ctaVerb: "Order Setup",
+          tiers: [
+            { name: "Starter Theme Setup", sub: "Core install, nav menus, shipping & payment basics", val: "$49 USD", note: "48h delivery", active: false },
+            { name: "Brand-Matched Launch", sub: "Homepage + collection styling + logo, colors & QA", val: "$199 USD", note: "Most popular", active: true },
+            { name: "Setup + Speed Combo", sub: "Brand-matched launch + full CWV & image optimization", val: "$269 USD", note: "Save $49", active: false }
+          ]
+        },
+        {
+          id: "performance-optimization",
+          cat: "setup",
+          catName: "Setup, Speed & Security",
+          tag: "Performance",
+          sla: "24–48H",
+          img: "./assets/06-performance-optimization.jpg",
+          title: "Shopify Performance Optimization",
+          excerpt: "Remove render-blocking scripts, tune lazy loading, and eliminate layout shift for faster mobile conversion.",
+          bullets: ["Safe minification & script cleanup", "Before & After Lighthouse check"],
+          priceLabel: "Starting at",
+          price: "$49 USD",
+          ctaText: "View Scope",
+          before: ["Render-blocking scripts stall first paint", "High CLS layout jumps on mobile hero", "Leftover code from uninstalled Shopify apps"],
+          after: ["Deferred non-critical JS & cleaner asset loading", "Preloaded hero LCP & stabilized dimensions", "Before/After Lighthouse summary report"],
+          who: ["Your paid ad landing pages load slowly on 4G mobile.", "You installed/uninstalled multiple apps that left leftover theme bloat."],
+          deliverables: ["Audit and defer render-blocking theme scripts", "Remove leftover dead app snippets cleanly", "Hero LCP preload & lazy-load tuning", "Before/After mobile Lighthouse comparison"],
+          outOfScope: ["Removing active third-party app widgets required for checkout", "Server-side Shopify CDN infrastructure"],
+          rev: "1 round",
+          ctaVerb: "Order Speed Tune",
+          tiers: [
+            { name: "Quick Speed Tune", sub: "Script defer, lazy-loading & basic CSS/JS trim", val: "$49 USD", note: "24–48h delivery", active: true },
+            { name: "Full CWV + Image Pack", sub: "Full Lighthouse pass + hero/collection image optimization", val: "$119 USD", note: "Best conversion value", active: false }
+          ]
+        },
+        {
+          id: "image-optimization",
+          cat: "setup",
+          catName: "Setup, Speed & Security",
+          tag: "Media Tuning",
+          sla: "24–48H",
+          img: "./assets/07-image-optimization.jpg",
+          title: "Image Optimization",
+          excerpt: "Compress oversized hero banners and product media with proper aspect ratios so pages load crisply.",
+          bullets: ["Fixes oversized hero & collection files", "Prevents mobile layout shifts"],
+          priceLabel: "Fixed fee",
+          price: "$39 – $59",
+          ctaText: "View Scope",
+          before: ["4MB uncompressed hero PNGs slow mobile", "Missing responsive srcset image sizing", "Blurry thumbnails or mismatched card heights"],
+          after: ["Losslessly compressed WebP/retina assets", "Responsive Shopify srcset sizing in Liquid", "Consistent card ratios with zero layout shift"],
+          who: ["Your homepage banners or lookbook galleries feel heavy on mobile.", "You want sharper product cards without sacrificing Core Web Vitals."],
+          deliverables: ["Optimize hero, banner & collection media assets", "Configure proper Shopify responsive `image_tag` widths", "Fix missing width/height attributes causing CLS", "Before/After page weight report"],
+          outOfScope: ["Retouching or shooting new studio product photos", "Bulk editing 5,000+ archive photos (quoted by catalog)"],
+          rev: "1 round",
+          ctaVerb: "Order Optimization",
+          tiers: [
+            { name: "Core Storefront Media", sub: "Homepage, banners & top 20 featured products", val: "$39 USD", note: "24–48h delivery", active: true },
+            { name: "Extended Catalog Media", sub: "Up to 100 product thumbnails & lookbook banners", val: "$59 USD", note: "2 days", active: false }
+          ]
+        },
+        {
+          id: "malware-scanning",
+          cat: "setup",
+          catName: "Setup, Speed & Security",
+          tag: "Security Scan",
+          sla: "24H",
+          img: "./assets/08-malware-scanning.jpg",
+          title: "Shopify Malware Scanning & Removal",
+          excerpt: "Scan theme files for suspicious redirects, rogue third-party scripts, and leftover app injections.",
+          bullets: ["Audits `theme.liquid` & snippets", "Full cleanup summary included"],
+          priceLabel: "Fixed fee",
+          price: "$35 USD",
+          ctaText: "View Scope",
+          before: ["Unexpected spam popups or sketchy redirects", "Unknown external `<script>` tags in theme.liquid", "Failed ad platform domain trust checks"],
+          after: ["Every unauthorized snippet identified & removed", "Verified clean theme.liquid & app embeds", "Written security audit summary delivered"],
+          who: ["You hired unverified contractors or tested unknown code snippets and saw odd redirects.", "Google/Meta flagged suspicious external scripts on your storefront."],
+          deliverables: ["Full scan of layout, templates, sections, snippets & assets", "Safe removal of unauthorized redirects & injected scripts", "Verification of active app embeds", "Security clearance summary note"],
+          outOfScope: ["Recovering compromised Shopify owner passwords/2FA", "External domain registrar DNS recovery"],
+          rev: "1 round",
+          ctaVerb: "Order Security Scan",
+          tiers: [
+            { name: "Full Theme Scan & Cleanup", sub: "Complete Liquid/JS audit + removal report", val: "$35 USD", note: "24h priority", active: true }
+          ]
+        },
+        {
+          id: "product-wheel-module",
+          cat: "module",
+          catName: "Modules & Features",
+          tag: "Canvas Module",
+          sla: "INSTANT / 24H",
+          img: "./assets/09-product-wheel-module.jpg",
+          title: "NextSky Product Wheel Section",
+          excerpt: "Interactive 1/3 wheel showcase with cutout stage & live Cart sync. Self-install file or full install.",
+          bullets: ["Self-install Liquid + Sidekick Prompt ($29)", "Done-for-You + Cart Drawer Sync ($69)"],
+          priceLabel: "Starting at",
+          price: "$29 USD",
+          ctaText: "View Scope",
+          before: ["Static product sliders look like every store", "Generic AI sections lose easing & scroll feel", "Manual Cart Drawer integration headaches"],
+          after: ["1/3 orbital wheel + GSAP morphing stage", "Responsive mobile 5-card swipe carousel", "Works in OS 2.0 & Shopify Canvas"],
+          who: ["Beauty, skincare, gadget, or flagship product brands wanting a high-contrast showcase.", "Merchants who want pixel-exact motion without monthly app subscriptions."],
+          deliverables: ["Self-contained `ns-product-wheel.liquid` file", "20 schema settings + 8 product item blocks", "Sidekick installation & Cart Drawer prompt guide", "Optional Done-for-You install + live cart sync"],
+          outOfScope: ["Creating transparent PNG product photography (optional add-on)", "Custom multi-step subscription cart logic"],
+          rev: "Setup QA included",
+          ctaVerb: "Get Module",
+          tiers: [
+            { name: "Self-Install File + Sidekick Prompt", sub: "Instant download + Sidekick Canvas install guide", val: "$29 USD", note: "Instant delivery", active: true },
+            { name: "Done-for-You Install + Cart Sync", sub: "Our team installs, styles & connects your Cart Drawer", val: "$69 USD", note: "24h delivery", active: false }
+          ]
+        },
+        {
+          id: "login-to-view-prices",
+          cat: "module",
+          catName: "Modules & Features",
+          tag: "Native Feature",
+          sla: "24–48H",
+          img: "./assets/10-login-to-view-prices.jpg",
+          title: "Log In to View Prices",
+          excerpt: "Hide prices from guest shoppers and prompt account sign-in natively in Liquid — zero recurring app fees.",
+          bullets: ["Works across product & collection grids", "Replaces paid wholesale gate apps"],
+          priceLabel: "Fixed install",
+          price: "$30 USD",
+          ctaText: "View Scope",
+          before: ["Retail guests see wholesale B2B pricing", "Paying $19–$49/mo for a simple lock app", "Heavy app scripts slow collection grids"],
+          after: ["Native Liquid check (`{% if customer %}`)", "Clean 'Sign in to view price' CTA button", "Zero monthly fees & zero speed penalty"],
+          who: ["B2B, wholesale, luxury, or members-only Shopify stores.", "Merchants tired of paying monthly app fees just to gate pricing."],
+          deliverables: ["Native Liquid price gating on product, card & search templates", "Custom button label & login redirect flow", "Cart/quick-view consistency check", "Tested on duplicate theme first"],
+          outOfScope: ["Custom ERP B2B net-30 invoicing portals", "Multi-tier automated wholesale tax workflows"],
+          rev: "2 rounds",
+          ctaVerb: "Order Feature",
+          tiers: [
+            { name: "Store-Wide Price Gate Install", sub: "Product, collection, search & quick-view gating", val: "$30 USD", note: "24–48h delivery", active: true }
+          ]
+        },
+        {
+          id: "ai-block-refactor",
+          cat: "module",
+          catName: "Modules & Features",
+          tag: "Block Refactor",
+          sla: "2 DAYS",
+          img: "./assets/11-ai-block-refactor.jpg",
+          title: "AI Draft → Clean Theme Block",
+          excerpt: "Convert rough AI-generated code into a structured Canvas block or OS 2.0 section editable by your team.",
+          bullets: ["Full text, image & color settings", "Scoped CSS preventing regressions"],
+          priceLabel: "Per module",
+          price: "$69 – $99",
+          ctaText: "View Scope",
+          before: ["Hardcoded AI HTML requires editing code every change", "Global CSS leaks break other sections", "Cannot duplicate or reuse across templates"],
+          after: ["Native Theme Editor / Canvas schema settings", "Scoped `#shopify-section-{{ section.id }}` CSS", "Reusable across landing & product pages"],
+          who: ["You prototyped a cool layout with Sidekick/ChatGPT and want to turn it into a reliable, merchant-editable block.", "Your marketing team needs to swap headlines, images, and colors without calling a developer."],
+          deliverables: ["Clean Liquid + scoped CSS + vanilla JS refactor", "Full Shopify `{% schema %}` controls (colors, copy, media)", "Responsive mobile + Theme Editor live-reload support", "Installed on duplicate theme ready to publish"],
+          outOfScope: ["Private Shopify backend app APIs", "Rebuilding 5+ sections in a single-module pack"],
+          rev: "2 rounds",
+          ctaVerb: "Order Refactor",
+          tiers: [
+            { name: "Standard Section / Block Refactor", sub: "Convert 1 static/AI section into an editable schema module", val: "$69 USD", note: "2 days", active: true },
+            { name: "Interactive / Motion Block Refactor", sub: "Complex slider, tabs, or animation + Cart integration", val: "$99 USD", note: "2–3 days", active: false }
+          ]
+        },
+        {
+          id: "shopify-migration",
+          cat: "custom",
+          catName: "Migrations, APIs & Dev",
+          tag: "Migration",
+          sla: "3–7 DAYS",
+          img: "./assets/12-shopify-migration.jpg",
+          title: "Shopify Migration",
+          excerpt: "Migrate products, customers, order history, and 301 SEO redirects safely without traffic drops.",
+          bullets: ["Transparent tier pricing by SKU count", "Staging verification before cutover"],
+          priceLabel: "Starting from",
+          price: "From $199",
+          ctaText: "Request Quote",
+          quoteMode: true,
+          before: ["Broken product URLs hurt Google rankings", "Risk losing SKU variants & customer history", "Unclear flat-rate quotes fail mid-migration"],
+          after: ["Clean catalog import + mapped 301 redirects", "Sample records verified before live switch", "Transparent tier matched to SKU volume"],
+          who: ["You are migrating from WooCommerce, Magento, Wix, or Squarespace to Shopify.", "You want to preserve SEO URL equity and structured product variants."],
+          deliverables: ["Pre-migration data audit & mapping sheet", "Products, variants, collections, pages & blog transfer", "301 SEO redirect mapping for existing URLs", "Staging QA sign-off before DNS switch"],
+          outOfScope: ["External ERP subscription fees", "Decrypting legacy platform passwords (Shopify uses secure account invites)"],
+          rev: "Staging sign-off",
+          ctaVerb: "Request Scope Quote",
+          tiers: [
+            { name: "Starter Catalog (< 250 SKUs)", sub: "Products, collections, pages & 301 redirects", val: "From $199", note: "Scoped quote before payment", active: true },
+            { name: "Growth Store (250–2,000 SKUs)", sub: "Full catalog + customers + orders + SEO audit", val: "From $399", note: "Scoped quote before payment", active: false },
+            { name: "Enterprise / Custom Data", sub: "2,000+ SKUs, metafields & custom ERP feeds", val: "Custom Quote", note: "Scoped within 24h", active: false }
+          ]
+        },
+        {
+          id: "api-cms-integration",
+          cat: "custom",
+          catName: "Migrations, APIs & Dev",
+          tag: "API & CMS",
+          sla: "3–5 DAYS",
+          img: "./assets/13-api-cms-integration.jpg",
+          title: "Shipping API & CMS Integration",
+          excerpt: "Integrate carrier shipping calculators, automated tracking labels, or external CMS platforms with Shopify.",
+          bullets: ["Shipping API from $99 · CMS from $149", "Webhook & endpoint error handling"],
+          priceLabel: "Starting from",
+          price: "From $99",
+          ctaText: "Request Quote",
+          quoteMode: true,
+          before: ["Manual label creation wastes fulfillment hours", "CMS articles/landing content out of sync", "Fragile webhooks drop order updates silently"],
+          after: ["Automated carrier rates, labels & tracking sync", "Clean CMS content pipeline into Shopify", "Logged error handling & staging test run"],
+          who: ["You use regional logistics carriers needing custom Shopify shipping rates/tracking.", "Your editorial team publishes in an external CMS and wants clean sync."],
+          deliverables: ["API credential & endpoint compatibility audit", "Shipping rate/label or CMS sync integration", "Sandbox test orders & webhook validation", "Documentation for store operations team"],
+          outOfScope: ["Third-party carrier or SaaS API account fees", "Building full warehouse ERP software from scratch"],
+          rev: "Staging sign-off",
+          ctaVerb: "Request Scope Quote",
+          tiers: [
+            { name: "Shipping API Integration", sub: "Carrier rates, label generation & tracking sync", val: "From $99", note: "Scoped quote before payment", active: true },
+            { name: "External CMS Integration", sub: "Contentful / Sanity / Strapi / WordPress sync", val: "From $149", note: "Scoped quote before payment", active: false }
+          ]
+        },
+        {
+          id: "custom-app-hire-dev",
+          cat: "custom",
+          catName: "Migrations, APIs & Dev",
+          tag: "Custom Dev",
+          sla: "PROJECT / HR",
+          img: "./assets/14-custom-app-hire-dev.png",
+          title: "Custom App & Hire Shopify Developers",
+          excerpt: "Build private Shopify apps, pixel-exact Figma storefronts, or book NextSky engineers hourly or per sprint.",
+          bullets: ["Custom Apps from $499+", "Dedicated Dev from $35/hr"],
+          priceLabel: "Hourly / Quote",
+          price: "From $35/hr",
+          ctaText: "Request Quote",
+          quoteMode: true,
+          before: ["Out-of-the-box apps can't handle custom rules", "Figma designs ruined by generic freelancers", "Need reliable engineers who know NextSky themes"],
+          after: ["Clean private Shopify app or pixel-exact Liquid", "Direct sprint tracking & duplicate-theme QA", "Senior engineering rate without agency bloat"],
+          who: ["You have a Figma design, custom configurator, or bespoke business logic beyond theme settings.", "Agencies or brands needing recurring NextSky engineering hours."],
+          deliverables: ["Technical architecture & milestone breakdown", "Private app, Shopify Functions, or custom UI build", "Cross-browser + mobile QA & documentation", "Direct Slack/Email channel with assigned engineer"],
+          outOfScope: ["Cloud hosting charges above free tier (for standalone app servers)", "Unscoped scope changes mid-sprint without change order"],
+          rev: "Milestone sign-off",
+          ctaVerb: "Request Scope Quote",
+          tiers: [
+            { name: "Dedicated Engineer Hours", sub: "Flexible Liquid, JS, Canvas & theme sprint hours", val: "From $35/hr", note: "Min. 5-hour block", active: true },
+            { name: "Custom Layout / Figma Page Build", sub: "Pixel-exact multi-section landing or product page", val: "From $349", note: "5–7 business days", active: false },
+            { name: "Private Shopify App Build", sub: "Custom admin extensions, webhooks & storefront logic", val: "From $499+", note: "Scoped milestone plan", active: false }
+          ]
+        }
+      ];
+
+      const SERVICES_BY_ID = Object.fromEntries(SERVICES.map(s => [s.id, s]));
+      const wfTabs = document.querySelectorAll(".wf-tab");
+      const viewCollection = document.getElementById("view-collection");
+      const viewDetail = document.getElementById("view-detail");
+      const gridEl = document.getElementById("services-grid");
+      const countEl = document.getElementById("filter-count");
+
+      function renderCollectionCards() {
+        gridEl.innerHTML = SERVICES.map(s => `
+          <article class="ns-svc-card" data-cat="${s.cat}">
+            <div class="ns-card-media">
+              <img src="${s.img}" alt="${s.title}" loading="lazy" />
+              <div class="ns-card-overlay-badges">
+                <span class="ns-tag">${s.tag}</span>
+                <span class="ns-sla-pill">${s.sla}</span>
+              </div>
+            </div>
+            <div class="ns-card-body">
+              <h3>${s.title}</h3>
+              <p class="ns-card-desc">${s.excerpt}</p>
+              <ul class="ns-checklist">
+                ${s.bullets.map(b => `<li>${CHECK_SVG}<span>${b}</span></li>`).join("")}
+              </ul>
+              <div class="ns-card-footer">
+                <div>
+                  <span class="ns-price-label">${s.priceLabel}</span>
+                  <span class="ns-price">${s.price}</span>
+                </div>
+                <button class="btn btn-primary btn-sm" data-view-jump="${s.id}">${s.ctaText}</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      function renderDetail(id) {
+        const s = SERVICES_BY_ID[id] || SERVICES[1];
+        document.getElementById("d-cat-crumb").textContent = s.catName;
+        document.getElementById("d-title-crumb").textContent = s.title;
+        document.getElementById("d-hero-img").src = s.img;
+        document.getElementById("d-hero-img").alt = s.title;
+        document.getElementById("d-eyebrow").textContent = `${s.catName} · ${s.sla}`;
+        document.getElementById("d-title").textContent = s.title;
+        document.getElementById("d-lead").textContent = s.excerpt;
+        document.getElementById("d-spec-sla").textContent = s.sla;
+        document.getElementById("d-spec-rev").textContent = s.rev;
+
+        document.getElementById("d-before-list").innerHTML = s.before.map(x => `<li>${x}</li>`).join("");
+        document.getElementById("d-after-list").innerHTML = s.after.map(x => `<li>${x}</li>`).join("");
+        document.getElementById("d-who-list").innerHTML = s.who.map(x => `<li>${CHECK_SVG}<span>${x}</span></li>`).join("");
+        document.getElementById("d-in-list").innerHTML = s.deliverables.map(x => `<li>${CHECK_SVG}<span>${x}</span></li>`).join("");
+        document.getElementById("d-out-list").innerHTML = s.outOfScope.map(x => `<li>${x}</li>`).join("");
+
+        const tierGroup = document.getElementById("d-tier-list");
+        tierGroup.innerHTML = s.tiers.map((t, i) => `
+          <button type="button" class="ns-tier-btn ${t.active ? "is-selected" : ""}" data-tier-idx="${i}">
+            <span>
+              <span class="ns-tier-title">${t.name}</span>
+              <span class="ns-tier-sub">${t.sub}</span>
+            </span>
+            <span class="ns-tier-val">${t.val}</span>
+          </button>
+        `).join("");
+
+        function selectTier(idx) {
+          const t = s.tiers[idx];
+          document.getElementById("d-price").textContent = t.val;
+          document.getElementById("d-price-note").textContent = t.note;
+          document.getElementById("d-cta-btn").textContent = `${s.ctaVerb} — ${t.val}`;
+          tierGroup.querySelectorAll(".ns-tier-btn").forEach((el, k) => el.classList.toggle("is-selected", k === idx));
+        }
+
+        const defIdx = Math.max(0, s.tiers.findIndex(t => t.active));
+        selectTier(defIdx);
+        tierGroup.querySelectorAll(".ns-tier-btn").forEach((el, idx) => {
+          el.addEventListener("click", () => selectTier(idx));
+        });
+
+        // Related services (3 different services)
+        const related = SERVICES.filter(item => item.id !== s.id).slice(0, 3);
+        document.getElementById("d-related-cards").innerHTML = related.map(r => `
+          <article class="ns-svc-card">
+            <div class="ns-card-media">
+              <img src="${r.img}" alt="${r.title}" loading="lazy" />
+              <div class="ns-card-overlay-badges">
+                <span class="ns-tag">${r.tag}</span>
+                <span class="ns-sla-pill">${r.sla}</span>
+              </div>
+            </div>
+            <div class="ns-card-body">
+              <h3>${r.title}</h3>
+              <p class="ns-card-desc">${r.excerpt}</p>
+              <div class="ns-card-footer">
+                <span class="ns-price">${r.price}</span>
+                <button class="btn btn-secondary btn-sm" data-view-jump="${r.id}">${r.ctaText}</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      function switchView(target) {
+        wfTabs.forEach(t => t.classList.toggle("is-active", t.dataset.viewTarget === target));
+        if (target === "collection") {
+          viewCollection.classList.add("is-active");
+          viewDetail.classList.remove("is-active");
+        } else {
+          renderDetail(target);
+          viewCollection.classList.remove("is-active");
+          viewDetail.classList.add("is-active");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function applyFilter(cat) {
+        document.querySelectorAll("[data-filter]").forEach(btn => {
+          btn.classList.toggle("is-active", btn.dataset.filter === cat);
+        });
+        let n = 0;
+        gridEl.querySelectorAll(".ns-svc-card").forEach(c => {
+          const show = cat === "all" || c.dataset.cat === cat;
+          c.classList.toggle("is-hidden", !show);
+          if (show) n++;
+        });
+        countEl.textContent = `Showing ${n} service${n === 1 ? "" : "s"}`;
+      }
+
+      wfTabs.forEach(tab => tab.addEventListener("click", () => switchView(tab.dataset.viewTarget)));
+      document.addEventListener("click", (e) => {
+        const jump = e.target.closest("[data-view-jump]");
+        if (jump) {
+          e.preventDefault();
+          switchView(jump.dataset.viewJump);
+          return;
+        }
+        const fbtn = e.target.closest("[data-filter]");
+        if (fbtn) {
+          applyFilter(fbtn.dataset.filter);
+        }
+      });
+
+      renderCollectionCards();
+      const hash = (window.location.hash || "").replace("#", "");
+      if (SERVICES_BY_ID[hash]) {
+        switchView(hash);
+      } else {
+        renderDetail("sidekick-bug-fix");
+      }
+    })();
+  </script>
+</body>
+</html>
