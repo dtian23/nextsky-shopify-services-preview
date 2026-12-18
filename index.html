@@ -188,6 +188,33 @@
       margin-bottom: 18px;
     }
     .ns-breadcrumb a:hover { color: #ffffff; text-decoration: underline; }
+    .ns-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      margin-right: 6px;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .ns-back-pill:hover { background: rgba(255, 255, 255, 0.2); border-color: #ffffff; }
+    #services-section, #scope-form, #detail-contact { scroll-margin-top: 76px; }
+    .ns-cta-feedback {
+      margin: -6px 0 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(20, 133, 78, 0.2);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #ecfdf5;
+      font-size: 13.5px;
+      display: none;
+    }
+    .ns-cta-feedback.is-visible { display: block; }
     .ns-hero-center { text-align: center; max-width: 860px; margin: 0 auto; }
     .ns-hero-center h1 {
       font-size: clamp(34px, 4.4vw, 56px);
@@ -672,18 +699,57 @@
       .ns-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ns-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ns-product-hero-grid, .ns-contact-grid, .ns-faq-split { grid-template-columns: minmax(0, 1fr); }
+      .ns-detail-info-col { order: -1; }
       .ns-nav { display: none; }
+    }
+    @media (max-width: 768px) {
+      .wf-bar { padding: 8px 12px; gap: 6px; }
+      .wf-bar-label { display: none; }
+      .wf-tabs {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+      }
+      .wf-tabs::-webkit-scrollbar { display: none; }
+      .wf-tab { flex: 0 0 auto; white-space: nowrap; font-size: 12px; padding: 6px 12px; }
     }
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
-      .bls-sec { padding: 56px 0; }
-      .ns-dark-hero { padding: 44px 0 52px; }
+      .ns-announce { font-size: 12px; padding: 6px 12px; }
+      .ns-header-inner { height: 58px; gap: 12px; }
+      .ns-header-inner svg { width: 108px; height: auto; }
+      .bls-sec { padding: 48px 0; }
+      .bls-header { margin-bottom: 32px; }
+      .ns-dark-hero { padding: 32px 0 40px; }
+      .ns-hero-center h1 { font-size: 32px; margin-bottom: 12px; }
+      .ns-hero-center p { font-size: 15px; line-height: 1.55; margin-bottom: 10px; }
+      .ns-hero-pills { gap: 8px; margin-top: 20px; }
+      .ns-hero-pill { padding: 8px 13px; font-size: 13px; min-height: 40px; }
+      .ns-bonus-wrap { padding: 24px 0 0; }
+      .ns-bonus-box { padding: 14px 16px; }
+      .ns-grid-toolbar { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 20px; padding-bottom: 12px; }
+      .ns-tab-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .ns-tab-row::-webkit-scrollbar { display: none; }
+      .ns-tab-btn { flex: 0 0 auto; white-space: nowrap; min-height: 40px; padding: 8px 14px; font-size: 13.5px; }
+      .btn-sm { min-height: 44px; padding: 10px 18px; }
       .ns-cards-grid, .ns-process-grid, .ns-two-col, .ns-info-cards-2col, .ns-guarantees, .ns-input-row, .ns-ba-mini {
         grid-template-columns: minmax(0, 1fr);
       }
-      .ns-white-card, .ns-box-card, .ns-contact-grid { padding: 22px; }
-      .wf-bar { padding: 0.55rem 1rem; }
-      .wf-tab { font-size: 12px; padding: 0.34rem 0.72rem; }
+      .ns-white-card, .ns-box-card, .ns-contact-grid { padding: 20px; }
+      #scope-form button[type="submit"] { width: 100%; justify-self: stretch !important; }
+      .ns-product-hero-grid { gap: 28px; }
+      .ns-detail-visual-card { padding: 14px; }
+      .ns-detail-price { font-size: 28px; }
+      .ns-hero-action-row .btn { min-width: 0; width: 100%; flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -755,7 +821,7 @@
       </div>
     </div>
 
-    <section class="bls-sec" style="padding-top: 48px;">
+    <section id="services-section" class="bls-sec" style="padding-top: 40px;">
       <div class="container">
         <div class="ns-grid-toolbar">
           <div class="ns-tab-row">
@@ -836,7 +902,7 @@
               <input class="ns-input" type="text" placeholder="Your Name" />
               <input class="ns-input" type="email" placeholder="Store Email" />
             </div>
-            <input class="ns-input" type="url" placeholder="Shopify Store URL (e.g. yourbrand.myshopify.com)" />
+            <input class="ns-input" type="url" placeholder="Store URL (yourbrand.myshopify.com)" />
             <textarea class="ns-input" rows="4" placeholder="Describe the Sidekick issue, broken section, speed bottleneck, or custom build you need..."></textarea>
             <button type="submit" class="btn btn-primary" style="justify-self:start;">Request Scope Check</button>
           </form>
@@ -876,6 +942,7 @@
     <section class="ns-dark-hero">
       <div class="container">
         <div class="ns-breadcrumb">
+          <button type="button" class="ns-back-pill" data-view-jump="collection">← All Services</button>
           <a href="#collection" data-view-jump="collection">Home</a>
           <span>/</span>
           <a href="#collection" data-view-jump="collection">Shopify Services</a>
@@ -902,7 +969,7 @@
             </div>
           </div>
 
-          <div>
+          <div class="ns-detail-info-col">
             <span class="ns-service-badge" id="d-eyebrow"></span>
             <h1 class="ns-detail-h1" id="d-title"></h1>
             <div class="ns-detail-price-row">
@@ -917,6 +984,7 @@
               <button type="button" class="btn btn-primary" id="d-cta-btn"></button>
               <a href="#detail-contact" class="btn btn-secondary-dark">Ask Before Ordering</a>
             </div>
+            <div class="ns-cta-feedback" id="d-cta-feedback"></div>
 
             <div class="ns-guarantees ns-grid">
               <div>✓ <strong id="d-spec-sla"></strong> turnaround</div>
@@ -1460,8 +1528,14 @@
           </button>
         `).join("");
 
+        let selectedTier = s.tiers[0];
+        const feedbackEl = document.getElementById("d-cta-feedback");
+        feedbackEl.classList.remove("is-visible");
+        feedbackEl.textContent = "";
+
         function selectTier(idx) {
           const t = s.tiers[idx];
+          selectedTier = t;
           document.getElementById("d-price").textContent = t.val;
           document.getElementById("d-price-note").textContent = t.note;
           document.getElementById("d-cta-btn").textContent = `${s.ctaVerb} — ${t.val}`;
@@ -1473,6 +1547,16 @@
         tierGroup.querySelectorAll(".ns-tier-btn").forEach((el, idx) => {
           el.addEventListener("click", () => selectTier(idx));
         });
+
+        document.getElementById("d-cta-btn").onclick = () => {
+          if (s.quoteMode) {
+            scrollToWithBarOffset("detail-contact");
+            feedbackEl.textContent = `Quote request selected for "${selectedTier.name}". Scroll down or use Contact Us for a fixed milestone proposal.`;
+          } else {
+            feedbackEl.textContent = `Preview mode: "${selectedTier.name}" (${selectedTier.val}) adds to Shopify Cart and redirects to /checkout on live store.`;
+          }
+          feedbackEl.classList.add("is-visible");
+        };
 
         // Related services (3 different services)
         const related = SERVICES.filter(item => item.id !== s.id).slice(0, 3);
@@ -1523,6 +1607,15 @@
         countEl.textContent = `Showing ${n} service${n === 1 ? "" : "s"}`;
       }
 
+      function scrollToWithBarOffset(targetId) {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        const bar = document.querySelector(".wf-bar");
+        const offset = (bar ? bar.getBoundingClientRect().height : 0) + 10;
+        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+
       wfTabs.forEach(tab => tab.addEventListener("click", () => switchView(tab.dataset.viewTarget)));
       document.addEventListener("click", (e) => {
         const jump = e.target.closest("[data-view-jump]");
@@ -1534,6 +1627,18 @@
         const fbtn = e.target.closest("[data-filter]");
         if (fbtn) {
           applyFilter(fbtn.dataset.filter);
+          if (fbtn.classList.contains("ns-hero-pill")) {
+            scrollToWithBarOffset("services-section");
+          }
+          return;
+        }
+        const anchorLink = e.target.closest('a[href^="#"]');
+        if (anchorLink) {
+          const id = anchorLink.getAttribute("href").slice(1);
+          if (document.getElementById(id)) {
+            e.preventDefault();
+            scrollToWithBarOffset(id);
+          }
         }
       });
 
