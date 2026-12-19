@@ -1645,12 +1645,12 @@
           feedbackEl.classList.add("is-visible");
         };
 
-        // Related services carousel (6 items: same category first, then others)
+        // Related services carousel (strictly same category/group)
         const sameCat = SERVICES.filter(item => item.id !== s.id && item.cat === s.cat);
-        const otherCat = SERVICES.filter(item => item.id !== s.id && item.cat !== s.cat);
-        const related = [...sameCat, ...otherCat].slice(0, 6);
+        const related = sameCat.slice(0, 6);
         const relTrack = document.getElementById("d-related-cards");
         const relDots = document.getElementById("d-related-dots");
+        const relNav = document.querySelector(".ns-carousel-nav");
         relTrack.innerHTML = related.map(r => `
           <article class="ns-svc-card">
             <div class="ns-card-media">
@@ -1673,6 +1673,13 @@
         relTrack.scrollLeft = 0;
 
         relDots.innerHTML = related.map((_, idx) => `<button type="button" class="ns-car-dot ${idx === 0 ? "is-active" : ""}" data-car-dot="${idx}" aria-label="Slide ${idx + 1}"></button>`).join("");
+        const updateRelNav = () => {
+          const canScroll = relTrack.scrollWidth > relTrack.clientWidth + 4;
+          if (relNav) relNav.style.display = canScroll ? "flex" : "none";
+          if (relDots) relDots.style.display = canScroll ? "flex" : "none";
+        };
+        requestAnimationFrame(updateRelNav);
+        window.onresize = updateRelNav;
         function stepCarousel(dir) {
           const card = relTrack.querySelector(".ns-svc-card");
           const step = card ? (card.getBoundingClientRect().width + 20) : 320;
